@@ -102,10 +102,11 @@
     if (typeof L === 'undefined') { $('map-note').textContent = 'Map library did not load.'; return; }
     if (!map) {
       map = L.map('map', { worldCopyJump: true, minZoom: 1 }).setView([25, 0], 2);
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 18,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 16,
+        attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ'
       }).addTo(map);
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', { maxZoom: 16 }).addTo(map);
       layer = L.layerGroup().addTo(map);
     }
     layer.clearLayers();
@@ -120,7 +121,7 @@
     });
     if (pts.length) map.fitBounds(pts, { padding: [40, 40], maxZoom: 5 });
     $('map-note').textContent = pts.length
-      ? 'Locations come from the visitor’s IP and are accurate to roughly city level; VPNs and mobile networks can be far off.'
+      ? 'Locations are looked up from the visitor’s network and are accurate to roughly city level; VPNs and mobile networks can be far off.'
       : 'No locations yet. Cloudflare only supplies them for live traffic, not when testing locally.';
     setTimeout(function () { map.invalidateSize(); }, 50);
   }
