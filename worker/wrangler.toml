@@ -15,7 +15,7 @@ database_id = "70f788e5-ea18-44a7-9699-b2fc404d25dd"   # from `npx wrangler d1 c
 
 [vars]
 # Pages allowed to send events (browser Origin header). localhost is always allowed for testing.
-ALLOWED_ORIGINS = "https://carpe-canem.github.io"
+ALLOWED_ORIGINS = "https://woofenstein.github.io"
 RETENTION_DAYS = "90"
 
 # Daily purge of rows older than RETENTION_DAYS

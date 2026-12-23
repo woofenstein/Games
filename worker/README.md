@@ -18,7 +18,7 @@ Free tier is plenty (Workers + D1). Everything in this folder is public once pus
 5. `npx wrangler secret put ADMIN_TOKEN`, then type a long random string (this is your dashboard password)
 6. `npx wrangler deploy`, which prints your URL, like `https://carpe-canem-stats.<you>.workers.dev`
 7. In `../tracker.js` set `ENDPOINT = 'https://carpe-canem-stats.<you>.workers.dev/collect'`
-8. If the landing page isn't served from `https://carpe-canem.github.io`, add its origin to `ALLOWED_ORIGINS` in `wrangler.toml` and redeploy
+8. If the landing page isn't served from `https://woofenstein.github.io`, add its origin to `ALLOWED_ORIGINS` in `wrangler.toml` and redeploy
 9. Commit and push the site. Open your Worker URL and sign in with the token.
 
 ## Try it locally
